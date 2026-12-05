@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار مادة الرياضيات: الطرح</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      text-align: center;
+      color: #1d4ed8;
+      font-size: 22px;
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      text-align: center;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .sec {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 18px 0 12px;
+    }
+
+    .q-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    .q-title {
+      font-weight: bold;
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .choice {
+      padding: 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .choice.picked {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .msg {
+      margin-top: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .right-msg {
+      color: #15803d;
+    }
+
+    .wrong-msg {
+      color: #b91c1c;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .main-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #checkBtn {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    #resetBtn {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    #resultBox {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>اختبار مادة الرياضيات: الطرح</h1>
+    <p class="sub">اختر إجابة لكل سؤال، ثم اضغط «تحقق من الإجابات»</p>
+
+    <div class="sec">أولاً: أوجد ناتج الطرح فيما يلي:</div>
+
+    <div class="q-card" id="card-q1" data-answer="٣٣٨">
+      <div class="q-title">١) ٦٢٥ − ٢٨٧ = ؟</div>
+      <div class="choices">
+        <button type="button" class="choice" data-val="٣٤٨">٣٤٨</button>
+        <button type="button" class="choice" data-val="٣٣٨">٣٣٨</button>
+        <button type="button" class="choice" data-val="٣٢٨">٣٢٨</button>
+        <button type="button" class="choice" data-val="٤٣٨">٤٣٨</button>
+      </div>
+      <div class="msg" id="msg-q1"></div>
+    </div>
+
+    <div class="q-card" id="card-q2" data-answer="٣٦">
+      <div class="q-title">٢) ٨٤ − ٤٨ = ؟</div>
+      <div class="choices">
+        <button type="button" class="choice" data-val="٤٦">٤٦</button>
+        <button type="button" class="choice" data-val="٣٤">٣٤</button>
+        <button type="button" class="choice" data-val="٣٦">٣٦</button>
+        <button type="button" class="choice" data-val="٢٦">٢٦</button>
+      </div>
+      <div class="msg" id="msg-q2"></div>
+    </div>
+
+    <div class="q-card" id="card-q3" data-answer="٤٤">
+      <div class="q-title">٣) ٩٧ − ٥٣ = ؟</div>
+      <div class="choices">
+        <button type="button" class="choice" data-val="٤٤">٤٤</button>
+        <button type="button" class="choice" data-val="٥٤">٥٤</button>
+        <button type="button" class="choice" data-val="٣٤">٣٤</button>
+        <button type="button" class="choice" data-val="٤٢">٤٢</button>
+      </div>
+      <div class="msg" id="msg-q3"></div>
+    </div>
+
+    <div class="q-card" id="card-q4" data-answer="٤٢٨">
+      <div class="q-title">٤) ٧٤٠ − ٣١٢ = ؟</div>
+      <div class="choices">
+        <button type="button" class="choice" data-val="٤٣٨">٤٣٨</button>
+        <button type="button" class="choice" data-val="٤١٨">٤١٨</button>
+        <button type="button" class="choice" data-val="٣٢٨">٣٢٨</button>
+        <button type="button" class="choice" data-val="٤٢٨">٤٢٨</button>
+      </div>
+      <div class="msg" id="msg-q4"></div>
+    </div>
+
+    <div class="sec">ثانياً: أحدد أي العمليتين أنسب (الجمع أو الطرح) ثم أحل المسألة:</div>
+
+    <div class="q-card" id="card-op" data-answer="الطرح">
+      <div class="q-title">جمع عمر ١٣٥ طابعاً وجمع بدر ١٦٢ طابعاً، كم يزيد عدد طوابع بدر على عدد طوابع عمر؟<br>العملية المناسبة هي:</div>
+      <div class="choices">
+        <button type="button" class="choice" data-val="الجمع">الجمع</button>
+        <button type="button" class="choice" data-val="الطرح">الطرح</button>
+      </div>
+      <div class="msg" id="msg-op"></div>
+    </div>
+
+    <div class="q-card" id="card-q5" data-answer="٢٧">
+      <div class="q-title">الحل (الفرق في عدد الطوابع):</div>
+      <div class="choices">
+        <button type="button" class="choice" data-val="٢٣">٢٣</button>
+        <button type="button" class="choice" data-val="٢٧">٢٧</button>
+        <button type="button" class="choice" data-val="٣٧">٣٧</button>
+        <button type="button" class="choice" data-val="٢٩٧">٢٩٧</button>
+      </div>
+      <div class="msg" id="msg-q5"></div>
+    </div>
+
+    <div class="btns">
+      <button type="button" id="checkBtn" class="main-btn">تحقق من الإجابات</button>
+      <button type="button" id="resetBtn" class="main-btn">إعادة المحاولة</button>
+    </div>
+
+    <div id="resultBox"></div>
+  </div>
+
+  <script>
+    const arNum = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+
+    document.querySelectorAll(".q-card").forEach((card) => {
+      const buttons = card.querySelectorAll(".choice");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("picked"));
+          btn.classList.add("picked");
+        });
+      });
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      const cards = document.querySelectorAll(".q-card");
+      let score = 0;
+
+      cards.forEach((card) => {
+        const rightAns = card.getAttribute("data-answer");
+        const pickedBtn = card.querySelector(".choice.picked");
+        const msg = card.querySelector(".msg");
+        const chosenVal = pickedBtn ? pickedBtn.getAttribute("data-val") : "";
+
+        if (chosenVal === rightAns) {
+          score++;
+          msg.textContent = "إجابة صحيحة ✓";
+          msg.className = "msg right-msg";
+        } else {
+          msg.textContent = "إجابة خاطئة — الصحيح: " + rightAns;
+          msg.className = "msg wrong-msg";
+        }
+      });
+
+      const res = document.getElementById("resultBox");
+      res.style.display = "block";
+      res.textContent = "نتيجتك: " + arNum(score) + " من " + arNum(cards.length);
+      if (score >= 4) {
+        res.style.background = "#dcfce7";
+        res.style.color = "#15803d";
+        res.style.border = "1px solid #86efac";
+      } else {
+        res.style.background = "#fee2e2";
+        res.style.color = "#b91c1c";
+        res.style.border = "1px solid #fca5a5";
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.querySelectorAll(".choice").forEach((btn) => btn.classList.remove("picked"));
+      document.querySelectorAll(".msg").forEach((msg) => {
+        msg.textContent = "";
+        msg.className = "msg";
+      });
+      const res = document.getElementById("resultBox");
+      res.style.display = "none";
+      res.textContent = "";
+    });
+  </script>
+</body>
+</html>
